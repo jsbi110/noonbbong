@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>눈뽕</title>
+    <title>*</title>
     <style>
-        /* Fuck You */
+        /* F */
         html, body {
             margin: 0;
             padding: 0;
@@ -17,11 +17,14 @@
     </style>
 </head>
 <body>
+    <!-- 같은 폴더의 index.wav 무한 반복 설정 -->
+    <audio id="bgm" src="index.wav" loop autoplay></audio>
+
     <script>
-        // Fuck You
+        // F
         let isBlack = true;
 
-        // Fuck You
+        // F
         setInterval(() => {
             if (isBlack) {
                 document.body.style.backgroundColor = '#FFFFFF';
@@ -30,6 +33,18 @@
             }
             isBlack = !isBlack;
         }, 30);
+
+        // 브라우저 자동재생 차단 대비: 페이지 로드 시 재생 시도 및 클릭 시 재생
+        const audio = document.getElementById('bgm');
+        
+        window.addEventListener('load', () => {
+            audio.play().catch(() => {
+                // 자동 재생이 차단된 경우, 화면을 클릭하면 재생 시작
+                document.body.addEventListener('click', () => {
+                    audio.play();
+                }, { once: true });
+            });
+        });
     </script>
 </body>
 </html>
